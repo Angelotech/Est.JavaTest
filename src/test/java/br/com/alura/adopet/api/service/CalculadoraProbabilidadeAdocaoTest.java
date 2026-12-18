@@ -8,13 +8,16 @@ import br.com.alura.adopet.api.model.ProbabilidadeAdocao;
 import br.com.alura.adopet.api.model.TipoPet;
 import org.junit.jupiter.api.AssertionFailureBuilder;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class CalculadoraProbabilidadeAdocaoTest {
 
     @Test
-    void cenarioOne() {
+    @DisplayName("eveVoltarProbabilidadeAltaPetComPesoBaixoEIdadeBaixa")
+    void probabilidadeAltaPet() {
 
+        //Arrange (Preparar):
         Abrigo abrigo = new Abrigo(new CadastroAbrigoDto(
                 "Abrigo feliz",
                 "94999999999",
@@ -29,15 +32,18 @@ class CalculadoraProbabilidadeAdocaoTest {
                 4.0f
         ), abrigo);
 
+        // Act (Agir)
         CalculadoraProbabilidadeAdocao calculadora = new CalculadoraProbabilidadeAdocao();
         ProbabilidadeAdocao probabilidade = calculadora.calcular(pet);
 
+        //Assert (Verificar)
         Assertions.assertEquals(ProbabilidadeAdocao.ALTA,probabilidade);
 
     }
 
     @Test
-    void cenarioDuo(){
+    @DisplayName("deveVoltarProbabilidadeMediaPetComIdadeAltaEPesoBaixo")
+    void ProbabilidadeMediaPetComIdadeAltaEPesoBaixo(){
         //idade 15 anos e 4kg - MEDIA
 
         Abrigo abrigo = new Abrigo(new CadastroAbrigoDto(
@@ -56,7 +62,6 @@ class CalculadoraProbabilidadeAdocaoTest {
 
         CalculadoraProbabilidadeAdocao calculadora = new CalculadoraProbabilidadeAdocao();
         ProbabilidadeAdocao probabilidade = calculadora.calcular(pet);
-
         Assertions.assertEquals(ProbabilidadeAdocao.MEDIA,probabilidade);
     }
 
